@@ -6,7 +6,7 @@
 
 ## 띄우는 방법
 
-**A. Hugging Face Spaces (추천, 고정 주소)**: https://huggingface.co/spaces/tlgus2882/nlp-miniproject-demo
+**A. Hugging Face Spaces (PRO 구독 필요, 2026-12 기준 무료 불가)**: https://huggingface.co/spaces/tlgus2882/nlp-miniproject-demo
 
 - 처음 한 번 [05 노트북](../notebooks/05_live_demo.ipynb)의 "Hugging Face Spaces 배포" 셀로 모델 두 개를 Hub(`tlgus2882/kote-emotion-final`, `tlgus2882/nsmc-polarity`)에 올리고 Space를 만든다.
 - 무료 CPU 서버라 노트북·Colab을 켜 둘 필요가 없다. 청중이 폰으로 같은 주소에 들어와 직접 입력해 볼 수도 있다 (QR을 슬라이드에).
@@ -22,7 +22,7 @@ python demo/app.py --model-dir tlgus2882/kote-emotion-final --nsmc-dir tlgus2882
 
 Drive에서 받은 폴더 경로를 넣어도 된다. CPU로도 한 문장에 1초 안쪽이다. 인터넷이 없으면 "NSMC 실제 리뷰 랜덤" 버튼만 안 된다.
 
-**C. Colab**: 05 노트북을 위에서부터 실행. `gradio.live` 공개 링크는 Gradio 터널 서버 사정으로 안 만들어질 때가 있다 (2026-11-29 리허설 때 인증서 만료로 실패). 그래도 셀 아래 화면에는 앱이 뜬다.
+**C. Colab + Cloudflare 터널 (지금 쓰는 방법)**: 05 노트북의 첫 번째·두 번째 코드 셀 → "앱 띄우기" 셀을 실행하면 `trycloudflare.com` 공개 링크가 나온다. Colab 탭을 열어 둬야 한다. `gradio.live` 공개 링크는 Gradio 터널 서버 사정으로 안 만들어질 때가 있다 (2026-11-29 리허설 때 인증서 만료로 실패). 그래도 셀 아래 화면에는 앱이 뜬다.
 
 **최후 백업 (모델이 안 뜰 때)**: 리허설 때 05 노트북 3번째 셀(또는 `--write-cache`)이 만든 `demo_cache.csv`로 띄운다. 예시 문장만 된다.
 
