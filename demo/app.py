@@ -40,10 +40,25 @@ def apply_exclusive(pred):
     return pred, killed
 
 
+def resolve_dir(path):
+    """로컬 폴더면 그대로, 아니면 Hugging Face Hub 저장소 id(예: tlgus2882/kote-emotion-final)로 보고 내려받는다."""
+    if os.path.exists(path):
+        return path
+    from huggingface_hub import snapshot_download
+    try:
+        return snapshot_download(path)   # 비공개 저장소면 HF_TOKEN 환경변수가 필요하다
+    except Exception as e:
+        print(f"[경고] {path} 를 찾지 못했습니다: {e}")
+        return path
+
+
 class Predictor:
     def __init__(self, model_dir, nsmc_dir=None):
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        model_dir = resolve_dir(model_dir)
+        nsmc_dir = resolve_dir(nsmc_dir) if nsmc_dir else None
 
         self.torch = torch
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -213,8 +228,8 @@ def write_cache(predictor, examples_path, cache_path):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-dir", help="최종 모델 폴더 (two_stage-seed44/model)")
-    ap.add_argument("--nsmc-dir", help="NSMC 극성 모델 폴더 (nsmc-polarity). 없으면 Before 생략")
+    ap.add_argument("--model-dir", help="최종 모델 폴더 (two_stage-seed44/model) 또는 Hub id (tlgus2882/kote-emotion-final)")
+    ap.add_argument("--nsmc-dir", help="NSMC 극성 모델 폴더 또는 Hub id (tlgus2882/nsmc-polarity). 없으면 Before 생략")
     ap.add_argument("--examples", default=os.path.join(HERE, "demo_examples.csv"))
     ap.add_argument("--cache", default=os.path.join(HERE, "demo_cache.csv"))
     ap.add_argument("--write-cache", action="store_true", help="예시 예측을 --cache 에 저장하고 끝낸다")
